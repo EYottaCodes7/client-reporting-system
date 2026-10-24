@@ -65,7 +65,7 @@ def validate_dataframe(
 
     errors = []
 
-    # 1. Required columns
+    # Check required columns
     required_columns = contract.get("required_columns", [])
 
     missing_columns = validate_required_columns(
@@ -78,6 +78,11 @@ def validate_dataframe(
             f"Missing columns: {missing_columns}"
         )
 
+    # Check required non-null fields
+    required_non_null_columns = contract.get(
+        "required_non_null_columns",
+        [],
+    )
     # 2. Unique columns
     unique_columns = contract.get("unique_columns", [])
 
